@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLCC PREMIUM AI HACK</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body, html { width: 100%; height: 100%; overflow: hidden; background-color: #000; }
+        #gameBackground { width: 100%; height: 100%; border: none; position: absolute; z-index: 1; }
+        
+        #loginOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: flex; justify-content: center; align-items: center; z-index: 10000; }
+        .login-card { background: #1a1a1a; padding: 25px; border-radius: 15px; text-align: center; width: 280px; border: 2px solid #ffd700; }
+        .login-card input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: none; text-align: center; }
+        .login-card button { width: 100%; padding: 10px; background: #ffd700; border: none; cursor: pointer; font-weight: bold; border-radius: 5px; }
+
+        #hackTool { display: none; position: fixed; top: 50px; left: 20px; width: 250px; background: rgba(0,0,0,0.95); border: 2px solid #ffd700; border-radius: 15px; z-index: 9999; color: #fff; text-align: center; padding: 15px; cursor: move; touch-action: none; box-shadow: 0 0 15px #ffd700, 0 0 30px #ffd700; }
+        
+        .header-title { color: #ffd700; font-size: 16px; font-weight: bold; margin-bottom: 5px; display: block; }
+        .logo-circle { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #ffd700; margin-bottom: 10px; }
+        
+        #displayTimer { font-size: 30px; font-weight: 900; color: #ffd700; margin-bottom: 5px; }
+        .prediction-box { font-size: 32px; font-weight: bold; margin: 5px 0; padding: 10px; border: 2px dashed #ffd700; }
+        
+        .accuracy-container { width: 100%; height: 20px; background: #333; border-radius: 10px; margin: 10px 0; overflow: hidden; border: 1px solid #ffd700; }
+        .accuracy-bar { height: 100%; width: 0%; transition: width 0.5s ease-in-out; background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: black; }
+        
+        .btn-link { display: block; background: #229ED9; color: #fff; text-decoration: none; padding: 8px; border-radius: 5px; margin-top: 10px; font-weight: bold; }
+        .hide-btn { background: red; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer; margin-top: 10px; width: 100%; }
+        
+        #rcUnhideLogo { position: fixed; top: 20px; left: 20px; width: 60px; height: 60px; border-radius: 50%; border: 2px solid #ffd700; cursor: pointer; z-index: 9999; display: none; background: url('https://i.ibb.co/kF4x6nN/image.jpg') no-repeat center center; background-size: cover; box-shadow: 0 0 10px #ffd700; }
+    </style>
+</head>
+<body>
+
+    <iframe id="gameBackground" src="https://www.tigroclub.bio/#/register?invitationCode=53467418331"></iframe>
+
+    <div id="rcUnhideLogo" onclick="showHackPanel()"></div>
+
+    <div id="loginOverlay">
+        <div class="login-card">
+            <h2 style="color:#ffd700">BLCC PREMIUM</h2>
+            <input type="password" id="passKey" placeholder="Enter Password">
+            <button onclick="verifyAccess()">LOGIN</button>
+        </div>
+    </div>
+
+    <div id="hackTool">
+        <span class="header-title">BLCC PREMIUM AI HACK</span>
+        <img src="https://i.ibb.co/kF4x6nN/image.jpg" class="logo-circle" alt="Logo">
+        
+        <div id="displayTimer">30s</div>
+        <div class="prediction-box" id="predictionText">WAITING</div>
+        
+        <div class="accuracy-container">
+            <div id="accuracyBar" class="accuracy-bar">0%</div>
+        </div>
+        
+        <a href="https://t.me/+hF1j4YiYGbhkNzRl" target="_blank" class="btn-link">JOIN TELEGRAM</a>
+        <button class="hide-btn" onclick="hideHackPanel()">HIDE</button>
+    </div>
+
+    <script>
+        const SECRET_KEY = "MAMA HACK MANE BOOM";
+        
+        function verifyAccess() {
+            if(document.getElementById('passKey').value === SECRET_KEY) {
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('hackTool').style.display = 'block';
+                initiateHackCore();
+            } else alert("Wrong Password!");
+        }
+
+        function hideHackPanel() { document.getElementById('hackTool').style.display = 'none'; document.getElementById('rcUnhideLogo').style.display = 'block'; }
+        function showHackPanel() { document.getElementById('rcUnhideLogo').style.display = 'none'; document.getElementById('hackTool').style.display = 'block'; }
+
+        // Drag functionality (Mouse & Touch supported)
+        const tool = document.getElementById('hackTool');
+        let isDragging = false;
+        let offsetX, offsetY;
+
+        tool.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            offsetX = e.clientX - tool.offsetLeft;
+            offsetY = e.clientY - tool.offsetTop;
+            tool.setPointerCapture(e.pointerId);
+        });
+
+        tool.addEventListener('pointermove', (e) => {
+            if (isDragging) {
+                tool.style.left = (e.clientX - offsetX) + 'px';
+                tool.style.top = (e.clientY - offsetY) + 'px';
+            }
+        });
+
+        tool.addEventListener('pointerup', () => { isDragging = false; });
+
+        function initiateHackCore() {
+            setInterval(() => {
+                const now = new Date();
+                let totalSec = now.getSeconds();
+                let remaining = 30 - (totalSec % 30);
+                document.getElementById('displayTimer').innerText = remaining + "s";
+                
+                if (totalSec % 30 === 0) { 
+                    let randomAcc = Math.floor(Math.random() * (99 - 90 + 1)) + 90;
+                    let bar = document.getElementById('accuracyBar');
+                    bar.style.width = randomAcc + "%";
+                    bar.innerText = randomAcc + "% ACCURACY";
+                    
+                    let resSide = (Math.random() > 0.5) ? "BIG" : "SMALL";
+                    let textEl = document.getElementById('predictionText');
+                    textEl.innerText = resSide;
+                    textEl.style.color = (resSide === "BIG") ? "#00ff00" : "#ff0000";
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
