@@ -4,6 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BLCC PREMIUM AI HACK</title>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyCt1he3lmS4sYHGNb549zV4R9DTPWC-aho",
+          authDomain: "blcc-premium-hack.firebaseapp.com",
+          projectId: "blcc-premium-hack",
+          storageBucket: "blcc-premium-hack.firebasestorage.app",
+          messagingSenderId: "1073211566306",
+          appId: "1:1073211566306:web:73eaa55d76c334c66b56bb",
+          measurementId: "G-88N4HK4ECL"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    </script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
         body, html { width: 100%; height: 100%; overflow: hidden; background-color: #000; }
@@ -61,20 +78,31 @@
     </div>
 
     <script>
-        const SECRET_KEY = "MAMA HACK MANE BOOM";
+        const USER_KEY = "MAMA HACK MANE BOOM";
+        const ADMIN_KEY = "admin";
         
         function verifyAccess() {
-            if(document.getElementById('passKey').value === SECRET_KEY) {
+            let password = document.getElementById('passKey').value;
+            
+            if(password === ADMIN_KEY) {
+                alert("Welcome Admin! Access Granted.");
                 document.getElementById('loginOverlay').style.display = 'none';
                 document.getElementById('hackTool').style.display = 'block';
                 initiateHackCore();
-            } else alert("Wrong Password!");
+                // Admin specific panel control ekhane add kora jabe
+            } else if(password === USER_KEY) {
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('hackTool').style.display = 'block';
+                initiateHackCore();
+            } else {
+                alert("Wrong Password!");
+            }
         }
 
         function hideHackPanel() { document.getElementById('hackTool').style.display = 'none'; document.getElementById('rcUnhideLogo').style.display = 'block'; }
         function showHackPanel() { document.getElementById('rcUnhideLogo').style.display = 'none'; document.getElementById('hackTool').style.display = 'block'; }
 
-        // Drag functionality (Mouse & Touch supported)
+        // Drag functionality
         const tool = document.getElementById('hackTool');
         let isDragging = false;
         let offsetX, offsetY;
