@@ -89,7 +89,6 @@
                 document.getElementById('loginOverlay').style.display = 'none';
                 document.getElementById('hackTool').style.display = 'block';
                 initiateHackCore();
-                // Admin specific panel control ekhane add kora jabe
             } else if(password === USER_KEY) {
                 document.getElementById('loginOverlay').style.display = 'none';
                 document.getElementById('hackTool').style.display = 'block';
@@ -102,7 +101,6 @@
         function hideHackPanel() { document.getElementById('hackTool').style.display = 'none'; document.getElementById('rcUnhideLogo').style.display = 'block'; }
         function showHackPanel() { document.getElementById('rcUnhideLogo').style.display = 'none'; document.getElementById('hackTool').style.display = 'block'; }
 
-        // Drag functionality
         const tool = document.getElementById('hackTool');
         let isDragging = false;
         let offsetX, offsetY;
@@ -136,10 +134,11 @@
                     bar.style.width = randomAcc + "%";
                     bar.innerText = randomAcc + "% ACCURACY";
                     
-                    let resSide = (Math.random() > 0.5) ? "BIG" : "SMALL";
+                    // এখানে BIG এবং SMALL পরিবর্তন করা হয়েছে
+                    let resSide = (Math.random() > 0.5) ? "SMALL" : "BIG";
                     let textEl = document.getElementById('predictionText');
                     textEl.innerText = resSide;
-                    textEl.style.color = (resSide === "BIG") ? "#00ff00" : "#ff0000";
+                    textEl.style.color = (resSide === "SMALL") ? "#00ff00" : "#ff0000";
                 }
             }, 1000);
         }
